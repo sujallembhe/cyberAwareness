@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Cyber Suraksha - Awareness & Password Tool</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #091224, #0f2547);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .lang-label {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    select#langSelect {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    header h1 {
+      font-size: 28px;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    header p {
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .art-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0b162c;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px dashed #38bdf8;
+    }
+    .art-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #93c5fd;
+      text-align: center;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 20px;
+      color: #fbbf24;
+      margin-bottom: 12px;
+    }
+    .tips-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .tips-list li {
+      background: #172554;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border-left: 4px solid #38bdf8;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .opt-label {
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    input[type="number"], input[type="text"] {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    input[type="number"] { width: 80px; }
+    .pwd-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .pwd-box input[type="text"] {
+      flex: 1;
+      min-width: 240px;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+    button {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #0369a1; }
+    button.secondary { background: #334155; }
+    button.secondary:hover { background: #475569; }
+    .strength-bar {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 6px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .strength-text {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <label class="lang-label" for="langSelect" id="langLabel">Select Language:</label>
+      <select id="langSelect" onchange="applyLanguage()">
+        <option value="en" selected>English</option>
+        <option value="romhi">Roman Hindi</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="mr">मराठी (Marathi)</option>
+      </select>
+    </div>
+
+    <header>
+      <h1 id="mainTitle">Krishna Cyber Suraksha</h1>
+      <p id="mainSubtitle">Digital Awareness & Strong Password Protection</p>
+    </header>
+
+    <!-- Line-Art Stickman Krishna + Cyber Awareness Intro -->
+    <div class="hero-grid">
+      <div class="art-box">
+        <!-- Stickman Line Art Krishna with Mor Pankh & Traditional 8-Hole Bansuri -->
+        <svg width="240" height="270" viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg">
+          <!-- Mor Pankh (Peacock Feather) on Head -->
+          <path d="M115 62 Q105 32 118 14" stroke="#34d399" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="120" cy="18" rx="13" ry="17" transform="rotate(18 120 18)" fill="#10b981" stroke="#34d399" stroke-width="1.5"/>
+          <ellipse cx="120" cy="18" rx="8" ry="11" transform="rotate(18 120 18)" fill="#2563eb"/>
+          <circle cx="120" cy="18" r="4" fill="#fbbf24"/>
+          <line x1="112" y1="26" x2="102" y2="22" stroke="#34d399" stroke-width="1.3"/>
+          <line x1="126" y1="26" x2="136" y2="23" stroke="#34d399" stroke-width="1.3"/>
+          <line x1="110" y1="18" x2="100" y2="14" stroke="#34d399" stroke-width="1.3"/>
+          <line x1="129" y1="18" x2="139" y2="15" stroke="#34d399" stroke-width="1.3"/>
+
+          <!-- Head & Tilak -->
+          <circle cx="115" cy="84" r="22" stroke="#38bdf8" stroke-width="3" fill="none"/>
+          <path d="M112 69 L115 76 L118 69" stroke="#fbbf24" stroke-width="2" fill="none"/>
+          <circle cx="108" cy="82" r="2" fill="#38bdf8"/>
+          <circle cx="122" cy="82" r="2" fill="#38bdf8"/>
+          <path d="M108 91 Q115 97 122 91" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+          <!-- Stickman Body -->
+          <line x1="115" y1="106" x2="115" y2="178" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Arms holding Bansuri -->
+          <polyline points="115,124 94,136 116,113" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="115,124 148,133 145,110" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Bansuri (Flute) with Traditional 8 Holes (1 Blowing Hole + 7 Finger Holes) -->
+          <line x1="88" y1="115" x2="196" y2="105" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+          <!-- 1: Blowing Hole (Mukha Randhra) near lips -->
+          <circle cx="104" cy="113.5" r="1.4" fill="#091224"/>
+          <!-- 2 to 8: 7 Finger Holes along the flute -->
+          <circle cx="122" cy="111.8" r="1.3" fill="#091224"/>
+          <circle cx="131" cy="111.0" r="1.3" fill="#091224"/>
+          <circle cx="140" cy="110.2" r="1.3" fill="#091224"/>
+          <circle cx="151" cy="109.2" r="1.3" fill="#091224"/>
+          <circle cx="160" cy="108.3" r="1.3" fill="#091224"/>
+          <circle cx="169" cy="107.5" r="1.3" fill="#091224"/>
+          <circle cx="179" cy="106.6" r="1.3" fill="#091224"/>
+
+          <!-- Crossed Stickman Legs (Tribhanga Pose) -->
+          <polyline points="115,178 98,215 95,248" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="115,178 135,210 105,245" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Subtle Cyber Shield Ring -->
+          <circle cx="115" cy="135" r="118" stroke="#1e3a8a" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
+        </svg>
+        <div class="art-caption" id="artCaption">Truth, Wisdom, Protection — Stay Vigilant Online</div>
+      </div>
+
+      <div>
+        <h2 id="tipsHeading">Cyber Awareness Golden Rules</h2>
+        <ul class="tips-list">
+          <li id="tip1"><strong>1. Never Share OTPs or PINs:</strong> Banks, UPI apps, and legitimate support teams never ask for your OTP, CVV, or UPI PIN.</li>
+          <li id="tip2"><strong>2. Use Unique Passwords Per Account:</strong> Reusing the same password across sites puts all your accounts at risk if one leaks.</li>
+          <li id="tip3"><strong>3. Enable Two-Factor Authentication (2FA):</strong> Turn on 2FA or an authenticator app for email, social, and financial accounts.</li>
+          <li id="tip4"><strong>4. Avoid Suspicious Links:</strong> Verify unknown links or urgent KYC/account alerts through official websites or apps before clicking.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Secure Password Generator & Strength Checker -->
+    <div class="card">
+      <h2 id="pwdHeading">Secure Password Generator & Strength Checker</h2>
+      <div class="controls">
+        <label class="opt-label"><span id="lenLabel">Length:</span> <input type="number" id="pwdLength" value="16" min="8" max="64" /></label>
+        <label class="opt-label"><input type="checkbox" id="incUpper" checked /> <span id="upperLabel">Uppercase (A-Z)</span></label>
+        <label class="opt-label"><input type="checkbox" id="incLower" checked /> <span id="lowerLabel">Lowercase (a-z)</span></label>
+        <label class="opt-label"><input type="checkbox" id="incNums" checked /> <span id="numsLabel">Numbers (0-9)</span></label>
+        <label class="opt-label"><input type="checkbox" id="incSyms" checked /> <span id="symsLabel">Symbols (!@#$%)</span></label>
+      </div>
+
+      <div class="pwd-box">
+        <input type="text" id="passwordField" placeholder="Generate a password or type one to test..." oninput="checkStrength(this.value)" />
+        <button id="genBtn" onclick="generatePassword()">Generate Strong Password</button>
+        <button class="secondary" id="copyBtn" onclick="copyPassword()">Copy</button>
+      </div>
+
+      <div class="strength-bar">
+        <div id="strengthFill" class="strength-fill"></div>
+      </div>
+      <div id="strengthText" class="strength-text">Password strength: Waiting for input...</div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        langLabel: "Select Language:",
+        mainTitle: "Krishna Cyber Suraksha",
+        mainSubtitle: "Digital Awareness & Strong Password Protection",
+        artCaption: "Truth, Wisdom, Protection — Stay Vigilant Online",
+        tipsHeading: "Cyber Awareness Golden Rules",
+        tip1: "<strong>1. Never Share OTPs or PINs:</strong> Banks, UPI apps, and legitimate support teams never ask for your OTP, CVV, or UPI PIN.",
+        tip2: "<strong>2. Use Unique Passwords Per Account:</strong> Reusing the same password across sites puts all your accounts at risk if one leaks.",
+        tip3: "<strong>3. Enable Two-Factor Authentication (2FA):</strong> Turn on 2FA or an authenticator app for email, social, and financial accounts.",
+        tip4: "<strong>4. Avoid Suspicious Links:</strong> Verify unknown links or urgent KYC/account alerts through official websites or apps before clicking.",
+        pwdHeading: "Secure Password Generator & Strength Checker",
+        lenLabel: "Length:",
+        upperLabel: "Uppercase (A-Z)",
+        lowerLabel: "Lowercase (a-z)",
+        numsLabel: "Numbers (0-9)",
+        symsLabel: "Symbols (!@#$%)",
+        pwdPlaceholder: "Generate a password or type one to test...",
+        genBtn: "Generate Strong Password",
+        copyBtn: "Copy",
+        waiting: "Password strength: Waiting for input...",
+        weak: "Password strength: Weak — Increase length and add numbers or symbols.",
+        medium: "Password strength: Medium — Decent, though 14+ characters with symbols is stronger.",
+        strong: "Password strength: Strong — This password has high complexity.",
+        copied: "Password copied to clipboard!"
+      },
+      romhi: {
+        langLabel: "Select Language:",
+        mainTitle: "Krishna Cyber Suraksha",
+        mainSubtitle: "Digital Awareness & Strong Password Protection",
+        artCaption: "Satyam, Gyanam, Suraksha — Digital Vigilance Always",
+        tipsHeading: "Cyber Awareness Golden Rules",
+        tip1: "<strong>1. OTP aur PIN Kabhi Share Na Karein:</strong> Koi bhi bank, UPI app, ya support agent aapse OTP, CVV, ya UPI PIN nahi maangta.",
+        tip2: "<strong>2. Har Account Ke Liye Alag Password Rakhein:</strong> Ek hi password har jagah use karne se ek breach mein saare accounts risk mein aa jaate hain.",
+        tip3: "<strong>3. Two-Factor Authentication (2FA) On Karein:</strong> Email, social media, aur banking par authenticator app ya 2FA zaroor enable rakhein.",
+        tip4: "<strong>4. Suspicious Links Se Bachein:</strong> Unknown WhatsApp/SMS links ya fake KYC update messages par click karne se pehle official source verify karein.",
+        pwdHeading: "Secure Password Generator & Strength Checker",
+        lenLabel: "Length:",
+        upperLabel: "Uppercase (A-Z)",
+        lowerLabel: "Lowercase (a-z)",
+        numsLabel: "Numbers (0-9)",
+        symsLabel: "Symbols (!@#$%)",
+        pwdPlaceholder: "Generate karo ya apna password check karo...",
+        genBtn: "Generate Strong Password",
+        copyBtn: "Copy",
+        waiting: "Password strength: Input ka intezar hai...",
+        weak: "Password strength: Weak — Length badhao aur symbols/numbers jodo.",
+        medium: "Password strength: Medium — Achha hai, 14+ characters aur symbols se aur strong hoga.",
+        strong: "Password strength: Strong — Ye password secure hai.",
+        copied: "Password clipboard par copy ho gaya hai!"
+      },
+      hi: {
+        langLabel: "भाषा चुनें:",
+        mainTitle: "कृष्ण साइबर सुरक्षा",
+        mainSubtitle: "डिजिटल जागरूकता और मजबूत पासवर्ड सुरक्षा",
+        artCaption: "सत्यम्, ज्ञानम्, सुरक्षा — ऑनलाइन हमेशा सतर्क रहें",
+        tipsHeading: "साइबर सुरक्षा के मुख्य नियम",
+        tip1: "<strong>1. OTP और PIN कभी साझा न करें:</strong> कोई भी बैंक, UPI ऐप या सहायता टीम आपसे OTP, CVV या UPI PIN नहीं मांगती।",
+        tip2: "<strong>2. हर खाते के लिए अलग पासवर्ड रखें:</strong> एक ही पासवर्ड हर जगह उपयोग करने से एक डेटा लीक में सभी खाते खतरे में पड़ सकते हैं।",
+        tip3: "<strong>3. टू-फैक्टर ऑथेंटिकेशन (2FA) चालू करें:</strong> ईमेल, सोशल मीडिया और बैंकिंग खातों पर 2FA या ऑथेंटिकेटर ऐप जरूर सक्रिय रखें।",
+        tip4: "<strong>4. संदिग्ध लिंक से बचें:</strong> अनजान संदेशों या नकली KYC अपडेट लिंक पर क्लिक करने से पहले आधिकारिक स्रोत से जांच करें।",
+        pwdHeading: "सुरक्षित पासवर्ड जनरेटर और स्ट्रेंथ चेकर",
+        lenLabel: "लंबाई:",
+        upperLabel: "बड़े अक्षर (A-Z)",
+        lowerLabel: "छोटे अक्षर (a-z)",
+        numsLabel: "अंक (0-9)",
+        symsLabel: "प्रतीक (!@#$%)",
+        pwdPlaceholder: "पासवर्ड जनरेट करें या जांचने के लिए लिखें...",
+        genBtn: "मजबूत पासवर्ड बनाएं",
+        copyBtn: "कॉपी करें",
+        waiting: "पासवर्ड की मजबूती: इनपुट की प्रतीक्षा...",
+        weak: "पासवर्ड की मजबूती: कमजोर — लंबाई बढ़ाएं और अंक व प्रतीक जोड़ें।",
+        medium: "पासवर्ड की मजबूती: मध्यम — ठीक है, लेकिन 14+ अक्षर और प्रतीक इसे और मजबूत बनाएंगे।",
+        strong: "पासवर्ड की मजबूती: मजबूत — यह पासवर्ड सुरक्षित है।",
+        copied: "पासवर्ड क्लिपबोर्ड पर कॉपी हो गया है!"
+      },
+      mr: {
+        langLabel: "भाषा निवडा:",
+        mainTitle: "कृष्ण सायबर सुरक्षा",
+        mainSubtitle: "डिजिटल जागरूकता आणि मजबूत पासवर्ड संरक्षण",
+        artCaption: "सत्यम्, ज्ञानम्, सुरक्षा — ऑनलाइन नेहमी सतर्क राहा",
+        tipsHeading: "सायबर सुरक्षेचे महत्त्वाचे नियम",
+        tip1: "<strong>1. OTP आणि PIN कधीही शेअर करू नका:</strong> कोणतीही बँक, UPI अ‍ॅप किंवा सपोर्ट टीम तुमच्याकडे OTP, CVV किंवा UPI PIN मागत नाही.",
+        tip2: "<strong>2. प्रत्येक खात्यासाठी वेगळा पासवर्ड ठेवा:</strong> सर्व ठिकाणी एकच पासवर्ड वापरल्यास एका डेटा लीकमुळे सर्व खाती धोक्यात येऊ शकतात.",
+        tip3: "<strong>3. टू-फॅक्टर ऑथेंटिकेशन (2FA) सुरू करा:</strong> ईमेल, सोशल मीडिया आणि बँक खात्यांसाठी 2FA किंवा ऑथेंटिकेटर अ‍ॅप नक्की वापरा.",
+        tip4: "<strong>4. संशयास्पद लिंक्सपासून सावध राहा:</strong> अनोळखी मेसेज किंवा बनावट KYC अपडेट लिंक्सवर क्लिक करण्यापूर्वी अधिकृत वेबसाइटवरून खात्री करा.",
+        pwdHeading: "सुरक्षित पासवर्ड जनरेटर आणि स्ट्रेंथ चेकर",
+        lenLabel: "लांबी:",
+        upperLabel: "मोठी अक्षरे (A-Z)",
+        lowerLabel: "लहान अक्षरे (a-z)",
+        numsLabel: "अंक (0-9)",
+        symsLabel: "चिन्हे (!@#$%)",
+        pwdPlaceholder: "पासवर्ड तयार करा किंवा तपासण्यासाठी टाइप करा...",
+        genBtn: "मजबूत पासवर्ड तयार करा",
+        copyBtn: "कॉपी करा",
+        waiting: "पासवर्ड क्षमता: इनपुटची प्रतीक्षा आहे...",
+        weak: "पासवर्ड क्षमता: कमकुवत — लांबी वाढवा आणि अंक व चिन्हे जोडा.",
+        medium: "पासवर्ड क्षमता: मध्यम — चांगला आहे, पण 14+ अक्षरे आणि चिन्हे अधिक सुरक्षित ठरतील.",
+        strong: "पासवर्ड क्षमता: मजबूत — हा पासवर्ड सुरक्षित आहे.",
+        copied: "पासवर्ड क्लिपबोर्डवर कॉपी झाला आहे!"
+      }
+    };
+
+    function getCurrentLang() {
+      return document.getElementById("langSelect").value || "en";
+    }
+
+    function applyLanguage() {
+      const lang = getCurrentLang();
+      const t = i18n[lang];
+
+      document.getElementById("langLabel").textContent = t.langLabel;
+      document.getElementById("mainTitle").textContent = t.mainTitle;
+      document.getElementById("mainSubtitle").textContent = t.mainSubtitle;
+      document.getElementById("artCaption").textContent = t.artCaption;
+      document.getElementById("tipsHeading").textContent = t.tipsHeading;
+      document.getElementById("tip1").innerHTML = t.tip1;
+      document.getElementById("tip2").innerHTML = t.tip2;
+      document.getElementById("tip3").innerHTML = t.tip3;
+      document.getElementById("tip4").innerHTML = t.tip4;
+      document.getElementById("pwdHeading").textContent = t.pwdHeading;
+      document.getElementById("lenLabel").textContent = t.lenLabel;
+      document.getElementById("upperLabel").textContent = t.upperLabel;
+      document.getElementById("lowerLabel").textContent = t.lowerLabel;
+      document.getElementById("numsLabel").textContent = t.numsLabel;
+      document.getElementById("symsLabel").textContent = t.symsLabel;
+      document.getElementById("passwordField").placeholder = t.pwdPlaceholder;
+      document.getElementById("genBtn").textContent = t.genBtn;
+      document.getElementById("copyBtn").textContent = t.copyBtn;
+
+      checkStrength(document.getElementById("passwordField").value);
+    }
+
+    function generatePassword() {
+      const len = Math.max(8, Math.min(64, parseInt(document.getElementById("pwdLength").value, 10) || 16));
+      const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const lower = "abcdefghijklmnopqrstuvwxyz";
+      const nums = "0123456789";
+      const syms = "!@#$%^&*()-_=+[]{}|;:,.<>?";
+
+      let pool = "";
+      if (document.getElementById("incUpper").checked) pool += upper;
+      if (document.getElementById("incLower").checked) pool += lower;
+      if (document.getElementById("incNums").checked) pool += nums;
+      if (document.getElementById("incSyms").checked) pool += syms;
+
+      if (!pool) {
+        pool = lower + nums;
+        document.getElementById("incLower").checked = true;
+        document.getElementById("incNums").checked = true;
+      }
+
+      const array = new Uint32Array(len);
+      window.crypto.getRandomValues(array);
+
+      let pwd = "";
+      for (let i = 0; i < len; i++) {
+        pwd += pool[array[i] % pool.length];
+      }
+
+      const field = document.getElementById("passwordField");
+      field.value = pwd;
+      checkStrength(pwd);
+    }
+
+    function checkStrength(pwd) {
+      const lang = getCurrentLang();
+      const t = i18n[lang];
+      const fill = document.getElementById("strengthFill");
+      const text = document.getElementById("strengthText");
+
+      if (!pwd) {
+        fill.style.width = "0%";
+        text.textContent = t.waiting;
+        return;
+      }
+
+      let score = 0;
+      if (pwd.length >= 8) score++;
+      if (pwd.length >= 12) score++;
+      if (pwd.length >= 16) score++;
+      if (/[A-Z]/.test(pwd)) score++;
+      if (/[a-z]/.test(pwd)) score++;
+      if (/[0-9]/.test(pwd)) score++;
+      if (/[^A-Za-z0-9]/.test(pwd)) score++;
+
+      if (score <= 3) {
+        fill.style.width = "30%";
+        fill.style.background = "#ef4444";
+        text.textContent = t.weak;
+      } else if (score <= 5) {
+        fill.style.width = "65%";
+        fill.style.background = "#f59e0b";
+        text.textContent = t.medium;
+      } else {
+        fill.style.width = "100%";
+        fill.style.background = "#10b981";
+        text.textContent = t.strong;
+      }
+    }
+
+    function copyPassword() {
+      const lang = getCurrentLang();
+      const t = i18n[lang];
+      const field = document.getElementById("passwordField");
+      if (!field.value) return;
+      navigator.clipboard.writeText(field.value);
+      document.getElementById("strengthText").textContent = t.copied;
+    }
+
+    applyLanguage();
+    generatePassword();
+  </script>
+</body>
+</html>
